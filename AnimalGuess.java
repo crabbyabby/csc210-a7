@@ -2,10 +2,17 @@ import java.util.Scanner;
 import javax.management.RuntimeErrorException;
 
 /**
- * 
+ * Class which supports the guessing game
+ * @author Abigail Lei
+ * @version April 2026
  */
 public class AnimalGuess {
 
+    /**
+     * Cleans output and returns standardized letters
+     * @param scan the user output
+     * @return String of either Y or N
+     */
     public static String getYesNo(Scanner scan) {
         while (true) {
             String response = scan.nextLine().trim().toUpperCase();
@@ -19,12 +26,24 @@ public class AnimalGuess {
         }
     }
 
+    /**
+     * Main body of the game
+     * @param args the stuff in it
+     */
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
 
-        DecisionTree tree = new DecisionTree("Mouse");
-        boolean playAgain = true;
+        DecisionTree tree;
+        if (args.length > 0) {
+            tree = DecisionTree.readFile(args[0]);
+            if (tree == null) {
+                tree = new DecisionTree("Mouse");
+            }
+        } else {
+            tree = new DecisionTree("Mouse");
+        }
 
+        boolean playAgain = true;
         while (playAgain) {
             System.out.println("Think of an animal.");
             System.out.println("I'll try to guess it.");
@@ -73,6 +92,7 @@ public class AnimalGuess {
             System.out.println("Play again?");
             String again = getYesNo(scan);
             playAgain = again.equals("Y");
+            tree.writeTree("AnimalTree.txt");
         }
 
         scan.close();
