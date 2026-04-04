@@ -92,10 +92,12 @@ public class AnimalGuess {
             System.out.println("Play again?");
             String again = getYesNo(scan);
             playAgain = again.equals("Y");
-            tree.writeTree("AnimalTree.txt");
         }
 
         scan.close();
+        if (args.length > 0) {
+           tree.writeTree(args[0]);
+        }
     }
 }
 
