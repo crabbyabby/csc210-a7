@@ -56,10 +56,8 @@ public class DecisionTree extends BinaryTree<String> {
 
         if (validPath(direction)) {
             if (Character.toUpperCase(direction) == 'Y') { // follow left child
-                System.out.println(this.getData());
                 return this.getLeft().followPath(remainingPath);
             } else { // follow right child
-                System.out.println(this.getData());
                 return this.getRight().followPath(remainingPath);
             }
         }
@@ -146,10 +144,20 @@ public class DecisionTree extends BinaryTree<String> {
             while (readFile.hasNextLine()) {
                 String line = readFile.nextLine();
                 int pathIndex = line.indexOf(" ");
-                String path = line.substring(0, pathIndex);
-                String info = line.substring(pathIndex + 1);
+                String path;
+                String info;
 
-                if (path.equals(" ")) {
+            if (pathIndex == 0) {
+                path = "";
+                info = line.substring(1);
+            } else if (tree == null) {
+                path = "";
+                info = line;
+            } else {
+                path = line.substring(0, pathIndex);
+                info = line.substring(pathIndex + 1);
+            }
+                if (path.isEmpty()) {
                     tree = new DecisionTree(info);
                 } else {
                     String parentPath = path.substring(0, path.length() - 1);
