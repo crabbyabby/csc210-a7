@@ -101,7 +101,7 @@ public class DecisionTree extends BinaryTree<String> {
      * Method to write file with BFS
      * @param filename the file to write
      */
-    public void writeTree(String filename){
+    public void writeTree(String filename) {
 
         DecisionTree tree = this;
         String path = ""; // (path + " " + tree.getData())
