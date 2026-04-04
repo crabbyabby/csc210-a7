@@ -34,7 +34,6 @@ public class AnimalGuess {
      * @param args the stuff in it
      */
     public static void main(String[] args) {
-        Scanner scan = new Scanner(System.in);
 
         DecisionTree tree;
         if (args.length > 0) {
@@ -45,6 +44,7 @@ public class AnimalGuess {
         } else {
             tree = new DecisionTree("Mouse");
         }
+        Scanner scan = new Scanner(System.in);
 
         boolean playAgain = true;
         while (playAgain) {
@@ -67,7 +67,7 @@ public class AnimalGuess {
             String guess = getYesNo(scan);
 
             if (guess.equals("Y")) {
-                System.out.println("I guessed it!");
+                System.out.println("I guessed it! It was a " + current.getData() + "!");
             } else {
                 System.out.println("I got it wrong.");
                 System.out.println("Please help me learn.");

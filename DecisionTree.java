@@ -190,10 +190,5 @@ public class DecisionTree extends BinaryTree<String> {
         DecisionTree fifth = new DecisionTree(five, null, sixth);
         DecisionTree fourth = new DecisionTree(four, third, fifth);
 
-
-    
-        
-        
-
     }
 }
