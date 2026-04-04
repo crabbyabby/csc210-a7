@@ -1,3 +1,4 @@
+import java.io.File;
 import java.util.Scanner;
 import javax.management.RuntimeErrorException;
 
@@ -35,9 +36,12 @@ public class AnimalGuess {
      */
     public static void main(String[] args) {
 
-        DecisionTree tree;
+        DecisionTree tree = null;
         if (args.length > 0) {
-            tree = DecisionTree.readFile(args[0]);
+            File file = new File(args[0]);      
+            if (file.exists()) {                 
+                tree = DecisionTree.readFile(args[0]);
+            }
             if (tree == null) {
                 tree = new DecisionTree("Mouse");
             }
