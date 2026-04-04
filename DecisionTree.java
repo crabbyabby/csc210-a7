@@ -68,8 +68,9 @@ public class DecisionTree extends BinaryTree<String> {
 
     /**
      * Helper method for determining if a path is valid
-     * @param direction
-     * @return
+     * @param direction the direction to move
+     * @return if its a valid path or not
+     * @throws IllegalArgumentException the path isn't good
      */
     public boolean validPath(char direction) {
         if (direction == 'Y' || direction == 'y') {
@@ -91,7 +92,7 @@ public class DecisionTree extends BinaryTree<String> {
 
     /** Accessor for right child 
      * @return DecisionTree right child
-    */
+     */
     public DecisionTree getRight() {
       	return (DecisionTree) super.getRight();
     }
