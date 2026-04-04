@@ -15,6 +15,9 @@ public class AnimalGuess {
      */
     public static String getYesNo(Scanner scan) {
         while (true) {
+            if (!scan.hasNextLine()) {
+                return "N"; 
+            }
             String response = scan.nextLine().trim().toUpperCase();
             if (response.equals("Y") || response.equals("YES")) {
                 return "Y";
@@ -94,7 +97,6 @@ public class AnimalGuess {
             playAgain = again.equals("Y");
         }
 
-        scan.close();
         if (args.length > 0) {
            tree.writeTree(args[0]);
         }

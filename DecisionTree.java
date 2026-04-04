@@ -94,7 +94,7 @@ public class DecisionTree extends BinaryTree<String> {
      * @return DecisionTree right child
      */
     public DecisionTree getRight() {
-      	return (DecisionTree) super.getRight();
+        return (DecisionTree) super.getRight();
     }
 
     /**
@@ -166,6 +166,7 @@ public class DecisionTree extends BinaryTree<String> {
             }
         } catch (Exception e) {
             System.out.println("File doesn't exist");
+            return null;
         }
         return tree;
     }
